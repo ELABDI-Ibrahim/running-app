@@ -45,11 +45,7 @@ export default function InstallAppPrompt() {
   if (installed) return null
 
   const install = async () => {
-    const isAppleMobile = /iphone|ipad|ipod/i.test(window.navigator.userAgent)
-    if (isAppleMobile || isIOS || !installEvent) {
-      setShowHelp(true)
-      return
-    }
+    if (!installEvent) return
     await installEvent.prompt()
     const choice = await installEvent.userChoice
     if (choice.outcome === 'accepted') setInstalled(true)
@@ -58,7 +54,7 @@ export default function InstallAppPrompt() {
 
   return (
     <>
-      <button className="install-app-button" onClick={install} aria-label="Ajouter Stridewise à l’écran d’accueil">
+      <button className="install-app-button" onClick={() => setShowHelp(true)} aria-label="Ajouter Stridewise à l’écran d’accueil">
         <Download size={17} aria-hidden="true" />
         <span>Ajouter à l’écran d’accueil</span>
       </button>
@@ -86,7 +82,14 @@ export default function InstallAppPrompt() {
             ) : (
               <p className="install-help-copy">Ouvrez le menu de votre navigateur, puis choisissez <strong>Installer l’application</strong> ou <strong>Ajouter à l’écran d’accueil</strong>.</p>
             )}
-            <button className="install-confirm" onClick={() => setShowHelp(false)}>Compris</button>
+            {installEvent && (
+              <button className="install-confirm" onClick={() => void install()}>
+                Installer Stridewise
+              </button>
+            )}
+            <button className="install-confirm" onClick={() => setShowHelp(false)}>
+              {installEvent ? 'Plus tard' : 'Compris'}
+            </button>
           </section>
         </div>
       )}

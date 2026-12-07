@@ -284,4 +284,4 @@ button:disabled { cursor: not-allowed; opacity: .46; }
 .install-dialog strong { color: #27343a; }
 .install-help-copy { margin: 0; color: #56615e; font-size: 14px; line-height: 1.55; }
 .install-confirm { width: 100%; min-height: 46px; margin-top: 22px; border: 0; border-radius: 12px; background: #27343a; color: #fff; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; }
-@media (max-width: 520px) { .install-app-button { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); min-height: 42px; padding: 0 14px; font-size: 12px; } .install-dialog { padding: 25px 22px; } }
+@media (max-width: 520px) { .install-app-button { right: 12px; bottom: calc(84px + env(safe-area-inset-bottom)); min-height: 42px; padding: 0 14px; font-size: 12px; } .install-dialog { padding: 25px 22px; } }
