@@ -7,8 +7,8 @@ const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Stridewise — Run Form Studio',
-  description: 'A clearer picture of your running form, powered by mock wearable sensors.',
+  title: 'Stridewise — Analyse de la foulée',
+  description: 'Comprenez votre foulée grâce à vos capteurs de mouvement simulés.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -40,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="bg-background">
+    <html lang="fr" className="bg-background">
       <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
