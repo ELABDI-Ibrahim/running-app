@@ -1,4 +1,5 @@
 import { Analytics } from '@vercel/analytics/next'
+import InstallAppPrompt from '@/components/install-app-prompt'
 import { Geist, Geist_Mono } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 
@@ -10,6 +11,13 @@ export const metadata: Metadata = {
   title: 'Stridewise — Analyse de la foulée',
   description: 'Comprenez votre foulée grâce à vos capteurs de mouvement simulés.',
   generator: 'v0.app',
+  applicationName: 'Stridewise',
+  manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'Stridewise',
+  },
   icons: {
     icon: [
       {
@@ -43,6 +51,7 @@ export default function RootLayout({
     <html lang="fr" className="bg-background">
       <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
         {children}
+        <InstallAppPrompt />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

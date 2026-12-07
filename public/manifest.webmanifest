@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Stridewise — Analyse de la foulée",
+  "short_name": "Stridewise",
+  "description": "Analysez votre foulée et suivez votre progression de course.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f6f3",
+  "theme_color": "#f5f6f3",
+  "categories": ["health", "fitness"],
+  "icons": [
+    {
+      "src": "/stridewise-pwa-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

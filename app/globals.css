@@ -269,3 +269,19 @@ button:disabled { cursor: not-allowed; opacity: .46; }
 }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+.install-app-button { position: fixed; right: 20px; bottom: 20px; z-index: 30; display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 17px; border: 1px solid #dce4d6; border-radius: 999px; background: #fff; color: #27343a; box-shadow: 0 8px 24px rgb(34 42 44 / 13%); font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
+.install-app-button:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgb(34 42 44 / 18%); }
+.install-app-button svg, .install-dialog-mark { color: #557b40; }
+.install-overlay { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgb(25 35 33 / 48%); backdrop-filter: blur(4px); }
+.install-dialog { position: relative; width: min(100%, 420px); padding: 30px; border: 1px solid #e8ebe6; border-radius: 22px; background: #fff; color: #222a2c; box-shadow: 0 24px 70px rgb(17 31 29 / 23%); }
+.install-close { position: absolute; top: 16px; right: 16px; display: grid; width: 38px; height: 38px; place-items: center; border: 0; border-radius: 12px; background: #f5f6f3; color: #27343a; cursor: pointer; }
+.install-dialog-mark { display: grid; width: 46px; height: 46px; place-items: center; border-radius: 14px; background: #eef4e8; }
+.install-eyebrow { margin: 18px 0 8px; color: #748078; font-size: 10px; font-weight: 750; letter-spacing: .12em; }
+.install-dialog h2 { max-width: 310px; margin: 0 0 18px; font-size: 23px; line-height: 1.25; letter-spacing: -.04em; }
+.install-dialog ol { display: flex; flex-direction: column; gap: 12px; margin: 0; padding-left: 21px; color: #56615e; font-size: 14px; line-height: 1.55; }
+.install-dialog li::marker { color: #668c4c; font-weight: 700; }
+.install-dialog strong { color: #27343a; }
+.install-help-copy { margin: 0; color: #56615e; font-size: 14px; line-height: 1.55; }
+.install-confirm { width: 100%; min-height: 46px; margin-top: 22px; border: 0; border-radius: 12px; background: #27343a; color: #fff; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; }
+@media (max-width: 520px) { .install-app-button { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); min-height: 42px; padding: 0 14px; font-size: 12px; } .install-dialog { padding: 25px 22px; } }
