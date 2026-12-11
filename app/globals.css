@@ -206,9 +206,9 @@ button:disabled { cursor: not-allowed; opacity: .46; }
 .runner-visual-head p { margin: 3px 0 0; color: #89928e; font-size: 8px; }
 .runner-motion-label { display: inline-flex; align-items: center; gap: 6px; padding-top: 1px; color: #6f994f; font-size: 7px; font-weight: 800; letter-spacing: .7px; white-space: nowrap; }
 .runner-motion-label i { width: 6px; height: 6px; border-radius: 50%; background: var(--chart-1); animation: pulse 1s infinite; }
-.runner-figure-stage { position: relative; display: flex; align-items: center; justify-content: center; height: 240px; overflow: hidden; }
-.runner-3d-canvas { width: 100%; height: 100%; min-width: 0; }
-.live-runner-canvas { max-width: 320px; }
+.runner-figure-stage { position: relative; display: flex; align-items: center; justify-content: center; height: 240px; overflow: hidden; border-radius: 8px; }
+.runner-running-video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
+.runner-sensor-key { padding: 7px 9px; border-radius: 7px; background: color-mix(in srgb, var(--background) 88%, transparent); backdrop-filter: blur(8px); }
 .runner-figure-fallback { position: relative; display: grid; place-items: center; width: 100%; height: 100%; color: #8b9590; font-size: 8px; }
 .runner-figure-fallback > span { position: absolute; bottom: 10px; }
 .fallback-runner { position: relative; width: 120px; height: 190px; }

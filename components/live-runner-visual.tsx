@@ -2,7 +2,6 @@
 
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts'
 import { ChartContainer, type ChartConfig } from '@/components/ui/chart'
-import { RunnerFigure } from '@/components/runner-figure'
 import type { SensorInfo } from '@/src/sensors/SensorProvider'
 
 type SignalPoint = { index: number; value: number }
@@ -39,7 +38,9 @@ export function LiveRunnerDiagram({ sensors }: { sensors: SensorInfo[] }) {
         <span className="runner-motion-label"><i /> EN MOUVEMENT</span>
       </div>
       <div className="runner-figure-stage">
-        <RunnerFigure sensors={sensors} running className="live-runner-canvas" />
+        <video className="runner-running-video" autoPlay loop muted playsInline aria-label="Coureur en mouvement avec des repères de capteurs sur les jambes">
+          <source src="/videos/out.mp4" type="video/mp4" />
+        </video>
         <div className="runner-sensor-key" aria-label="Légende des capteurs">
           <span><i className={sensors.some((sensor) => sensor.sensorId.endsWith('THIGH') && sensor.status === 'connected') ? 'is-connected' : ''} /> Cuisses</span>
           <span><i className={sensors.some((sensor) => sensor.sensorId.endsWith('SHIN') && sensor.status === 'connected') ? 'is-connected' : ''} /> Tibias</span>
